@@ -1,0 +1,429 @@
+"participant","condizione","type_trial","key_resp_blocco_3_exp.corr","key_resp_blocco_3_exp.rt","key_resp_blocco_5_exp.corr","key_resp_blocco_5_exp.rt","key_resp_blocco_3.rt","key_resp_blocco_3.corr","key_resp_blocco_5.rt","key_resp_blocco_5.corr","label","shape","item","slider_RSES.response","nome.text","cognome.text","matching_task.corr","matching_task.rt"
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","prctc",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8827
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.836
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.1237
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.3359
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.0849
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9549
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.9735
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8108
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6423
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,0.8422
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8499
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.8529
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0072
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.0123
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6347
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8588
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.0883
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.7588
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,0.7932
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7589
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.1619
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.1254
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.9065
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.704
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8567
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8346
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.6403
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,0.6345
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0111
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6271
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.0585
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.686
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,1.2851
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,0.7437
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8624
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,1.2689
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.1465
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.694
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.8215
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.1335
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.5759
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.3892
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7843
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9761
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,0.824
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.9256
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7451
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.9427
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0766
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.4092
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.9923
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7056
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9708
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.2001
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9025
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7599
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.7924
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6928
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.0092
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.4074
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.21
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.858
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6586
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.209
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8095
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0654
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.0698
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7904
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.873
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,0.9372
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,1.1588
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6847
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.8888
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.7845
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.1548
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.702
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.8735
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6434
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.5552
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,1.0377
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.0385
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8111
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.8052
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,0.8756
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6575
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9722
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.207
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.5503
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0551
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.5245
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.7915
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8937
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.94
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,1.3722
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.9415
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8437
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.3696
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,1.4546
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9746
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.8932
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8249
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8283
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,1.3415
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.5132
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.9054
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.821
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.819
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.544
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6055
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.9428
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0053
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.192
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.8196
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.8898
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.675
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.0103
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.2569
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.1921
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.9274
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.5717
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.2455
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6789
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.0344
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.8613
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.1196
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.674
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.2122
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8587
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.9082
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.009
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.9704
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8384
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.5907
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.4391
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.5587
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.827
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.8752
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,0.672
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.2741
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.1035
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.4874
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.8507
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8951
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,0.7429
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.0555
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,0,1.3514
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7902
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,0.9083
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8279
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.4855
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.6222
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,1.2854
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,1.0562
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.8745
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,0,NA
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,1.2569
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.7632
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,1.1015
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,1,0.8578
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/square.png",NA,NA,NA,NA,1,0.687
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/triangle.png",NA,NA,NA,NA,1,0.808
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"SCONOSCIUTO","images/square.png",NA,NA,NA,NA,1,0.986
+"EFNE","condizione 1","exp",NA,NA,NA,NA,NA,NA,NA,NA,"TU","images/triangle.png",NA,NA,NA,NA,0,0.4713
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco1_me_altri",NA,NA,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco2_pos_neg",NA,NA,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,2.5378,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.9179,1,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.329,1,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.0673,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.0885,1,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.238,1,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.0755,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.8106,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.789,1,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.8425,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.659,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.9388,1,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.7426,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.8051,1,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.0187,1,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.1923,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.9397,1,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.1081,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,1.7709,1,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_prct",NA,NA,NA,NA,0.8566,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.5897,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.786,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.6895,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.743,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7744,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7362,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.0592,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.9728,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8257,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.257,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8001,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.1218,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7099,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.9898,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.2749,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.3248,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8595,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.9186,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.0513,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7573,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.959,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.0064,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.2069,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8413,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8359,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7354,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.5894,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.0712,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7676,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.9953,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.0777,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8014,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.7363,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8089,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.9066,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.2265,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.8225,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.3562,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,0.6743,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco3_exp",1,1.9232,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco4",NA,NA,NA,NA,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,2.9884,1,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.5748,1,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,0.9274,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.3759,1,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,0.8918,1,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.6041,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.0574,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,0.9585,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.1586,1,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,0.8993,1,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.9361,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,2,1,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,0.9179,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.8416,1,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,2.5565,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,0.8048,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.0268,1,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.0911,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.0382,1,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_prctc",NA,NA,NA,NA,NA,NA,1.1064,1,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.5188,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.3916,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8245,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.542,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.7894,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.895,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8725,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.0469,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8889,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.5804,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.7727,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,0,1.759,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,5.7274,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.2409,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.8207,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.6381,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.8928,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.6398,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.9416,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8674,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.24,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.708,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.191,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.7867,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,2.0089,NA,NA,NA,NA,"essi ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.9409,NA,NA,NA,NA,"me ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.1188,NA,NA,NA,NA,"altri  ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.6889,NA,NA,NA,NA,"proprio ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,2.0046,NA,NA,NA,NA,"io",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.2022,NA,NA,NA,NA,"sé",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,1.0908,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8885,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.6763,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,2.0403,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8509,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.7935,NA,NA,NA,NA,"altrui",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.8279,NA,NA,NA,NA,"mio",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.7275,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.9911,NA,NA,NA,NA,"loro",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1","blocco5_exp",NA,NA,1,0.7052,NA,NA,NA,NA,"quelli ",NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Penso di valere almeno quanto gli altri",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Penso di avere un certo numero di qualità",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Sono portato a pensare di essere un vero fallimento",1,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Sono in grado di fare le cose bene almeno come la maggior parte delle persone",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Penso di non avere molto di cui essere fiero",1,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Ho un atteggiamento positivo verso me stesso",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Complessivamente sono soddisfatto di me stesso",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Desidererei aver maggior rispetto di me stesso",3,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"Senza dubbio a volte mi sento inutile",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"A volte penso di essere un buono a nulla",2,NA,NA,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,"E",FALSE,NA,NA
+"EFNE","condizione 1",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA

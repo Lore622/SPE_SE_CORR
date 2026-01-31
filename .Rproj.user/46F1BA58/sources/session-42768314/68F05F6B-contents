@@ -1,0 +1,435 @@
+---
+title: "Analisi correlazionali"
+author: "Lorenzo Atzeni"
+editor: visual
+format:
+  html:
+    self-contained: true
+    number-sections: false
+---
+
+## Analisi correlazionale T1
+
+Dopo l’applicazione dei criteri di esclusione, il numero finale di partecipanti inclusi nell’analisi di T1 è:
+
+```{r,echo=F,results="hide"}
+library(dplyr)
+library(readr)
+
+out_dir <- "C:/Users/39348/Desktop/SPE_SE_OSF_2/derivatives/quarto_objects"
+
+
+# Carica oggetti T1
+d_iat1 <- readRDS(file.path(out_dir, "d_iat1_T1.rds"))
+NLT_final <- readRDS(file.path(out_dir, "NLT_final_T1.rds"))
+scoring_RSES <- readRDS(file.path(out_dir, "RSES_scoring_T1.rds"))
+T1_scores <- readRDS(file.path(out_dir, "T1_scores.rds"))
+
+# Carica oggetti T2
+d_iat2 <- readRDS(file.path(out_dir, "d_iat2_T2.rds"))
+scoring_RSES2 <- readRDS(file.path(out_dir, "RSES_scoring_T2.rds"))
+SPE_wide <- readRDS(file.path(out_dir, "SPE_wide_T2.rds"))
+T2_scores <- readRDS(file.path(out_dir, "T2_scores.rds"))
+```
+
+```{r,echo=F}
+
+# function to “standardize/normalize” IDs
+standardize_id <- function(x) {
+  x <- toupper(x)                  # all uppercase
+  x <- gsub("\\s+", "", x)         # remove all spaces
+  x <- gsub("[^A-Z0-9]", "", x)    # remove everything that is not a letter or number
+  x
+}
+
+# --- T1: partecipanti con TUTTE le misure T1 (IAT + NLT + RSES)
+p_T1 <- Reduce(intersect, list(
+  unique(standardize_id(d_iat1$participant)),
+  unique(standardize_id(NLT_final$participant)),
+  unique(standardize_id(scoring_RSES$participant))
+))
+
+# --- T2: qui dipende da cosa intendi per "T2 participants"
+# (A) Se intendi "batteria completa T2" (IAT2 + RSES2 + SPE):
+p_T2_full <- Reduce(intersect, list(
+  unique(standardize_id(d_iat2$participant)),
+  unique(standardize_id(scoring_RSES2$participant)),
+  unique(standardize_id(SPE_wide$participant))
+))
+
+# (B) Se intendi "ha almeno SPE in T2" (utile per correlazioni SPE_T2 con misure T1):
+p_T2_SPE <- unique(standardize_id(SPE_wide$participant))
+
+# --- Entrambe le sessioni:
+p_both_full <- intersect(p_T1, p_T2_full)    # entrambe + batteria completa T2
+p_both_SPE  <- intersect(p_T1, p_T2_SPE)     # entrambe + SPE disponibile in T2
+```
+
+il numero di partecipanti in T1 è:
+
+```{r}
+length(p_T1)
+```
+
+il numero di partecipanti in T2 (che ha svolto IAT, RSES e SPE e non è stato poi escluso dalle analisi) è:
+
+```{r,echo=F}
+length(p_T2_full)
+```
+
+Il numero di partecipanti che ha svolto il matching task **in T2** e non è stato escluso dalle analisi:
+
+```{r}
+length(p_T2_SPE)
+```
+
+Il numero di partecipanti che ha svolto entrambi gli esperimenti è:
+
+```{r,echo=F}
+length(p_both_full)
+```
+
+Il numero di partecipanti che ha svolto T1 ed matching task (senza essere stato escluso):
+
+```{r}
+length(p_both_SPE)
+```
+
+```{r,echo=F,results="hide"}
+
+## IAT D-score per subject
+iat_scores <- data.frame(
+  participant_IAT = d_iat1$participant,
+  id_std          = standardize_id(d_iat1$participant),
+  IAT_D           = d_iat1$d_final
+)
+
+head(iat_scores)
+
+#NLT
+
+nlt_scores <- data.frame(
+  participant_NLT = NLT_final$participant,
+  id_std          = standardize_id(NLT_final$participant),
+  NLT_score       = NLT_final$NLT_score
+)
+
+head(nlt_scores)
+
+
+#RSES
+
+rses_scores <- data.frame(
+  participant_RSES = scoring_RSES$participant,
+  id_std           = standardize_id(scoring_RSES$participant),
+  RSES_total       = scoring_RSES$score
+)
+
+head(rses_scores)
+length(unique(rses_scores$participant_RSES))
+#SPE
+
+spe_scores <- data.frame(
+  participant_SPE = SPE_wide$participant,
+  id_std          = standardize_id(SPE_wide$participant),
+  SPE             = SPE_wide$SPE   
+)
+
+head(spe_scores)
+length(unique(spe_scores$participant_SPE))
+
+
+## IAT + NLT
+df12 <- merge(iat_scores, nlt_scores, by = "id_std")
+
+## (IAT + NLT) + RSES
+df123 <- merge(df12, rses_scores, by = "id_std")
+
+## (IAT + NLT + RSES) + SPE
+df_all <- merge(df123, spe_scores, by = "id_std")
+
+
+df_all$participant <- df_all$id_std
+numeric_df <- df_all[, c("SPE", "IAT_D", "NLT_score", "RSES_total")]
+
+summary(numeric_df)
+
+cor_matrix <- cor(numeric_df, use = "pairwise.complete.obs")
+cor_matrix
+```
+
+Le **correlazioni tra lo SPE (misurato in T2) e le misure di autostima raccolte in T1** (IAT, NLT, RSES) sono state calcolate **esclusivamente** sui partecipanti che hanno preso parte a **entrambe le sessioni** (n = `r nrow(df_all)` ) e per i quali erano disponibili tutte le misure rilevanti. Di conseguenza, tali analisi si basano su un sottoinsieme del campione totale e riflettono relazioni *cross-time* tra misure di T1 e lo SPE di T2.
+
+Analogamente, le **correlazioni longitudinali tra le stesse misure di autostima in T1 e T2** (IAT_T1 vs IAT_T2; RSES_T1 vs RSES_T2) sono state effettuate **solo sui partecipanti presenti in entrambe le sessioni**, ossia sugli stessi (n = `r nrow(df_all)` ).
+
+Le **correlazioni condotte esclusivamente su misure di T2** (ad esempio, SPE con IAT_T2 o RSES_T2) includono invece tutti i partecipanti con dati disponibili in T2 (N=105) per le variabili considerate.
+
+Adesso facciamo la matrice di correlazione tra l'SPE, lo IAT, NLT, RSES in T1:
+
+```{r}
+cor_matrix
+```
+
+```{r,echo=F}
+cor_SPE_IAT  <- cor(df_all$SPE, df_all$IAT_D,      use = "pairwise.complete.obs")
+cor_SPE_NLT  <- cor(df_all$SPE, df_all$NLT_score,  use = "pairwise.complete.obs")
+cor_SPE_RSES <- cor(df_all$SPE, df_all$RSES_total, use = "pairwise.complete.obs")
+
+```
+
+Correlazione SPE e IAT
+
+```{r}
+cor_SPE_IAT
+cor.test(df_all$SPE, df_all$IAT_D)
+```
+
+Correlazione SPE e NLT
+
+```{r}
+cor_SPE_NLT
+cor.test(df_all$SPE, df_all$NLT_score)
+```
+
+Correlazione SPE e RSES
+
+```{r}
+cor_SPE_RSES
+cor.test(df_all$SPE, df_all$RSES_total)
+```
+
+Vediamo N per ogni correlazione:
+
+```{r}
+N_SPE_IAT  <- sum(complete.cases(df_all$SPE, df_all$IAT_D))
+N_SPE_NLT  <- sum(complete.cases(df_all$SPE, df_all$NLT_score))
+N_SPE_RSES <- sum(complete.cases(df_all$SPE, df_all$RSES_total))
+
+N_SPE_IAT
+N_SPE_NLT
+N_SPE_RSES
+```
+
+## Analisi correlazionale T2:
+
+```{r,echo=F,results="hide"}
+################# correlation 2:
+
+## IAT D-score per soggetto
+iat_scores2 <- data.frame(
+  participant_IAT = d_iat2$participant,
+  id_std          = standardize_id(d_iat2$participant),
+  IAT_D           = d_iat2$d_final
+)
+
+head(iat_scores2)
+
+
+
+
+#RSES
+
+rses_scores2 <- data.frame(
+
+    participant_RSES = scoring_RSES2$participant,
+  id_std           = standardize_id(scoring_RSES2$participant),
+  RSES_total       = scoring_RSES2$score
+)
+
+head(rses_scores2)
+
+
+df_SE_2<- merge(iat_scores2, rses_scores2, by = "id_std")
+df_all2 <- merge(df_SE_2, spe_scores, by = "id_std")
+
+numeric_df2 <- df_all2[, c("SPE", "IAT_D", "RSES_total")]
+summary(numeric_df2)
+cor_matrix2 <- cor(numeric_df2, use = "pairwise.complete.obs")
+
+
+
+```
+
+```{r}
+cor_matrix2
+```
+
+Analizziamo la correlazione tra SPE ed IAT misurato in T2:
+
+```{r}
+cor_SPE_IAT2  <- cor(df_all2$SPE, df_all2$IAT_D,      use = "pairwise.complete.obs")
+cor.test(df_all2$SPE, df_all2$IAT_D)
+```
+
+Vediamo su che N è stata stimata:
+
+```{r}
+# N effettivo (coppia per coppia) in T2
+N_SPE_IAT2  <- sum(complete.cases(df_all2$SPE, df_all2$IAT_D))
+
+
+N_SPE_IAT2
+
+```
+
+Analizziamo la correlazione tra SPE ed RSES misurato in T2:
+
+```{r}
+cor_SPE_RSES2 <- cor(df_all2$SPE, df_all2$RSES_total, use = "pairwise.complete.obs")
+cor.test(df_all2$SPE, df_all2$RSES_total)
+
+```
+
+N:
+
+```{r}
+
+
+N_SPE_RSES2 <- sum(complete.cases(df_all2$SPE, df_all2$RSES_total))
+N_SPE_RSES2
+
+```
+
+Vediamo se correlano IAT in T1 e IAT in T2:
+
+```{r, echo=F}
+########################
+# 1) IAT1 vs IAT2
+########################
+
+# Merge sui codici standardizzati
+df_IAT_12 <- merge(
+  iat_scores, 
+  iat_scores2,
+  by = "id_std",
+  suffixes = c("_T1", "_T2")
+)
+
+N_IAT_12 <- sum(complete.cases(df_IAT_12$IAT_D_T1, df_IAT_12$IAT_D_T2))
+N_IAT_12
+
+# Correlazione semplice
+cor_IAT_12 <- cor(
+  df_IAT_12$IAT_D_T1,
+  df_IAT_12$IAT_D_T2,
+  use = "pairwise.complete.obs"
+)
+cor_IAT_12
+
+# Test di significatività
+cor.test(
+  df_IAT_12$IAT_D_T1,
+  df_IAT_12$IAT_D_T2
+)
+```
+
+**Correlazione RSES in T1 ed RSES in T2:**
+
+```{r, echo=F}
+########################
+# 2) RSES1 vs RSES2
+########################
+
+df_RSES_12 <- merge(
+  rses_scores,
+  rses_scores2,
+  by = "id_std",
+  suffixes = c("_T1", "_T2")
+)
+
+N_RSES_12 <- sum(complete.cases(df_RSES_12$RSES_total_T1, df_RSES_12$RSES_total_T2))
+N_RSES_12
+
+# Correlazione semplice
+cor_RSES_12 <- cor(
+  df_RSES_12$RSES_total_T1,
+  df_RSES_12$RSES_total_T2,
+  use = "pairwise.complete.obs"
+)
+cor_RSES_12
+
+# Test di significatività
+cor.test(
+  df_RSES_12$RSES_total_T1,
+  df_RSES_12$RSES_total_T2
+)
+
+
+```
+
+## Analisi correlazionale SPE in T2 e T3:
+
+Numero partecipanti che hanno fatto sia T2 che T3:
+
+```{r,echo=F,results="hide"}
+# Carica SPE T3 (assicurati di aver salvato SPE_wide2 come RDS nello script T3)
+SPE_wide2 <- readRDS(file.path(out_dir, "SPE_wide_T3.rds"))
+
+# Crea dataframe con ID standardizzati
+spe_scores_T2 <- data.frame(
+  participant_SPE = SPE_wide$participant,
+  id_std          = standardize_id(SPE_wide$participant),
+  SPE_T2          = SPE_wide$SPE   
+)
+
+spe_scores_T3 <- data.frame(
+  participant_SPE = SPE_wide2$participant,
+  id_std          = standardize_id(SPE_wide2$participant),
+  SPE_T3          = SPE_wide2$SPE   
+)
+
+# Merge
+df_SPE_23 <- merge(
+  spe_scores_T2,
+  spe_scores_T3,
+  by = "id_std",
+  suffixes = c("_T2", "_T3")
+)
+
+# Quanti partecipanti hanno fatto entrambe le sessioni?
+n_both_SPE <- nrow(df_SPE_23)
+
+```
+
+```{r}
+n_both_SPE
+
+# df_SPE_23[df_SPE_23$participant_SPE_T2 != df_SPE_23$participant_SPE_T3, 
+#           c("id_std", "participant_SPE_T2", "participant_SPE_T3")]
+
+
+```
+
+Correlazione:
+
+```{r}
+# Correlazione
+cor_SPE_23 <- cor(df_SPE_23$SPE_T2, df_SPE_23$SPE_T3, use = "pairwise.complete.obs")
+cor_SPE_23
+
+# Test di significatività
+cor.test(df_SPE_23$SPE_T2, df_SPE_23$SPE_T3)
+```
+
+## Correlazione tra RSES in T2 e SPE in T3:
+
+```{r}
+df_RSES2_SPE3 <- merge(
+  rses_scores2[, c("id_std", "RSES_total")],
+  spe_scores_T3[, c("id_std", "SPE_T3")],
+  by = "id_std"
+)
+
+N_RSES_T2_SPE_T3 <- sum(complete.cases(df_RSES2_SPE3$RSES_total, df_RSES2_SPE3$SPE_T3))
+N_RSES_T2_SPE_T3
+
+cor_RSES_T2_SPE_T3 <- cor(df_RSES2_SPE3$RSES_total, df_RSES2_SPE3$SPE_T3, use = "pairwise.complete.obs")
+cor_RSES_T2_SPE_T3
+cor.test(df_RSES2_SPE3$RSES_total, df_RSES2_SPE3$SPE_T3)
+
+
+```
+
+::: {.d-flex .justify-content-between .mt-4}
+<a href="spe_t3.html" class="btn btn-primary">← Torna indietro</a> `<a `{=html}
+:::

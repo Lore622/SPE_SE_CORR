@@ -1,0 +1,482 @@
+---
+title: "Analisi Self-Esteem misurate a T1"
+author: "Lorenzo Atzeni"
+editor: visual
+format:
+  html:
+    self-contained: true
+    number-sections: false
+---
+
+## Self-Esteem T1
+
+Nel seguente documento con T1 si farà riferimento alla prima somministrazione, T2 alla seconda e T3 farà riferimento alla terza. Brevemente ricordiamo che:
+
+-   in T1 abbiamo somministrato l' Implicit Association Test (IAT), il Name Letter Test (NLT) e la Rosenberg Self-Esteem Scale (RSES). La numerosità totale (DATI GREZZI RACCOLTI) è **N=149 \*\***(vedi discussione in fondo al documento)
+
+-   in T2 abbiamo somministrato il matching task; lo IAT ed il RSES. La numerosità totale è **N=119 \*\***
+
+-   in T3 il matching task **N=97**
+
+Come primo step andremo ad analizzare l'autostima implicita misurata tramite IAT e NLT ed esplicita tramite la RSES.
+
+## IAT
+
+Per l'analisi dei dati dello IAT ho applicato l'algortimo migliorato (improved scoring) descritto da Greenwald et al., (2003). In particolare, **la variante “D4”**, perché ho modificato i tempi di reazione (TR) in cui il partecipante ha commesso errori, sostituendoli con la ***mean(correct nel blocco) + 600 ms***.
+
+```{r}
+library(readr)
+library(dplyr)
+library(tidyr)
+IAT_1_exp <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T1/IAT_1_exp.csv")
+
+```
+
+Come prima cosa escludiamo i due partecipanti con codice id uguale ("FPMA") e il partecipante con codice "fmma".
+
+```{r}
+# excluding both FPMA and fmma
+
+IAT_1_exp <- IAT_1_exp %>%
+  filter(!participant %in% c("FPMA", "fmma"))
+
+length(unique(IAT_1_exp$participant))
+summary(IAT_1_exp$rt)
+```
+
+Seguendo l'algoritmo migliorato dobbiamo eliminare i TR maggiori ai 10s, nel nostro dataframe sono solo 4:
+
+```{r}
+
+n_over10k <- sum(IAT_1_exp$rt > 10, na.rm = TRUE)
+n_over10k 
+
+
+IAT_1_exp[IAT_1_exp$rt > 10,
+          c("participant", "type_trial", "rt")]
+```
+
+In particolare vediamo che CTNA ha un TR di 7400 secondi. Tuttavia, da un analisi più approfondita sul partecipante non emergono altre anomalie. Ho ritenuto opportuno non escludere il partecipante ma questo potrebbe essere oggetto di discussione al prossimo meeting...
+
+Ecco il summary dei TR dopo l'esclusione del partecipante. Piu sensata per quanto riguarda la "coda di destra" più lenta, meno per i valori estremi più veloci che correggeremo dopo.
+
+```{r,echo=FALSE}
+
+keep_rt <- !is.na(IAT_1_exp$rt) & IAT_1_exp$rt < 10
+IAT_1_clean <- IAT_1_exp[keep_rt, ]
+summary(IAT_1_clean$rt)
+```
+
+Seguendo l'algoritmo dobbiamo escludere i partecipanti che hanno \>10% trial sotto i 300ms. Ci sono solo 37 osservazioni sotto i 300ms, quindi non abbiamo partecipanti con più del 10% dei trial sotto i 300ms.
+
+```{r,echo=FALSE,results="hide"}
+
+
+print(n=37,IAT_1_clean[IAT_1_clean$rt < 0.3,
+          c("participant", "type_trial", "rt")])
+#### just looking at that would be informative that we dont exclude any participant but
+# a closer look:
+## Define the 4 critical blocks
+crit_blocks <- c("blocco3_exp", "blocco5_exp", "blocco3_prct", "blocco5_prct")
+
+##Subset only critical blocks from the cleaned data
+dat_crit <- IAT_1_clean[IAT_1_clean$type_trial %in% crit_blocks, ]
+
+##  Vectors for participant ID and RT
+id <- dat_crit$participant
+rt <- dat_crit$rt
+
+## Logical vectors for valid and fast RT
+valid_rt <- !is.na(rt)           # valid RT = not NA
+fast_rt  <- valid_rt & (rt < 0.3)  # fast RT = <300 ms among valid
+
+##  Number of fast trials per participant
+n_fast <- tapply(fast_rt, id, sum, na.rm = TRUE)
+
+## Total number of valid trials per participant
+n_total <- tapply(valid_rt, id, sum, na.rm = TRUE)
+
+##  Proportion of fast trials per participant
+prop_fast <- n_fast / n_total
+
+## Inspect maximum proportion and who would be excluded
+max(prop_fast, na.rm = TRUE)
+prop_fast[order(prop_fast, decreasing = TRUE)][1:10]
+
+```
+
+```{r}
+## Participants to exclude according to >10% fast trials
+to_exclude <- names(prop_fast[prop_fast > 0.10])
+to_exclude
+
+summary(IAT_1_clean$rt)
+
+```
+
+Adesso creo la colonna rt_pen ovvero i TR che hanno la penalità di media blocco + 600ms in caso di errore. Prima calcolo la media TR di ogni blocco e partecipante per i trial corretti con acc=1
+
+```{r,echo=F}
+
+m_rt<-aggregate(rt~type_trial+participant, data = IAT_1_clean[IAT_1_clean$acc == 1, ], FUN=mean)
+m_rt<-data.frame(m_rt)
+
+names(m_rt)[names(m_rt) == "rt"] <- "mean_corr_block"
+
+
+# 2) Merge on IAT_1_clean
+IAT_1_clean <- merge(
+  IAT_1_clean,
+  m_rt,
+  by = c("participant", "type_trial"),
+  all.x = TRUE,
+  sort = FALSE
+)
+
+IAT_1_clean$rt_pen <- ifelse(
+  IAT_1_clean$acc == 1,
+  IAT_1_clean$rt,                  
+  IAT_1_clean$mean_corr_block + 0.6  
+)
+
+```
+
+Dopodichè in linea con l'algoritmo D4 non si dovrebbero modificare i TR sotto una certa soglia, ma non ha senso tenere TR sotto i 200ms perchè sicuramente sono più rumore che self-esteem. Quindi:
+
+```{r}
+low_outlier<-(IAT_1_clean[IAT_1_clean$rt_pen<0.200,])
+low_outlier[, c("participant","rt_pen")]
+```
+
+Ecco il summary una volta eliminati:
+
+```{r}
+IAT_1_clean<-(IAT_1_clean[IAT_1_clean$rt_pen>0.200,])
+summary(IAT_1_clean$rt_pen)
+```
+
+Adesso si stima la media dei TR per ogni blocco per ogni partecipante e poi la SD pooled ovvero la SD dei due blocchi critici. Importante, in questo algoritmo, **i blocchi di pratica vanno integrati nelle analisi**. Quindi si calcolano per ogni partecipante: Practice SD Pooled (block3 and 5 practice) and experimental SD Pooled (block3 and 5 exp).
+
+Successivamente si stima Delta practice e Delta sperimentale for each participant. Delta pratica fa riferimento alla sottrazione tra la media dei TR nel blocco di pratica incongruente (blocco 5 nel nostro caso; incongruente perchè la categoria era sè+negativo ed altrui+positivo) meno media TR blocco di pratica congruente (blocco 3; sè+positivo; altrui+negativo). Delta sperimentale è lo stesso ma con i blocchi sperimentali.
+
+Detto ciò un delta positivo rappresenterà una "alta" autostima mentre un delta negativo una "bassa" autostima. Infine dividendo il Delta per la SD pooled si ottiene il D score dello IAT. Infine, calcoliamo il D "finale" che in accordo con Greenwald et al., (2003) è la media tra il D sperimentale e di pratica, valore che useremo questo per le correlazioni:
+
+```{r,echo=F}
+#estimating mean rt_pen for each participant and block:
+
+m_rt_pen<-aggregate(data=IAT_1_clean,FUN=mean,rt_pen~type_trial+participant )
+
+
+#SD pooled, estimating sd pooled for each participant based on rt_pen dei Practice SD (block3 and 5 prct) and experimental (block3 and 5 exp)
+
+IAT_1_clean$block_sd<-ifelse(IAT_1_clean$type_trial=="blocco3_prct" |IAT_1_clean$type_trial=="blocco5_prct", "blocchi_prct", "blocchi_exp" )
+
+sd_rt_pen<-aggregate(data=IAT_1_clean,FUN=sd,rt_pen~block_sd+participant )
+
+
+long_sd_rt_pen<-sd_rt_pen%>% pivot_wider(names_from= block_sd, values_from=rt_pen)
+
+long_sd_rt_pen<-rename(long_sd_rt_pen,sd_pooled_exp=blocchi_exp)
+
+long_sd_rt_pen<-rename(long_sd_rt_pen,sd_pooled_prct=blocchi_prct)
+#estimating delta practice and exp for each participant
+#delta_practice=mean(prct_incongr(block=5))-m(prct_congr(block=3))
+#trying to trasform the df long for each participant
+
+#delta_exp=mean(exp_incongr(block=5))-m(exp_congr(block=3))
+
+
+long_m_rt_pen<-m_rt_pen %>% pivot_wider(names_from = type_trial, values_from = rt_pen)
+
+long_m_rt_pen$delta_prct<-NaN
+long_m_rt_pen$delta_exp<-NaN
+for( i in 1:nrow(long_m_rt_pen)){
+  long_m_rt_pen$delta_prct[i]<-long_m_rt_pen$blocco5_prct[i]-long_m_rt_pen$blocco3_prct[i]
+  long_m_rt_pen$delta_exp[i]<-long_m_rt_pen$blocco5_exp[i]-long_m_rt_pen$blocco3_exp[i]
+}
+
+#calculating D score for practice and exp:
+
+d_iat1<-merge(long_m_rt_pen,long_sd_rt_pen)
+
+
+# D exp for each partcipant is 
+
+for( i in 1:nrow(d_iat1)){
+  d_iat1$d_prct[i]<-d_iat1$delta_prct[i]/d_iat1$sd_pooled_prct[i]
+  d_iat1$d_exp[i]<-d_iat1$delta_exp[i]/d_iat1$sd_pooled_exp[i]
+}
+d_iat1$d_final <- (d_iat1$d_prct + d_iat1$d_exp) / 2
+head(d_iat1[, c("participant", "d_prct", "d_exp","d_final")])
+
+
+```
+
+```{r}
+#check:
+par(mfrow = c(1,2))
+
+hist(d_iat1$d_exp,  main = "IAT D-score (Experimental)", xlab = "D_exp")
+abline(v = mean(d_iat1$d_exp, na.rm=TRUE), lwd = 2)
+
+hist(d_iat1$d_prct, main = "IAT D-score (Practice)",    xlab = "D_prct")
+abline(v = mean(d_iat1$d_prct, na.rm=TRUE), lwd = 2)
+
+par(mfrow = c(1,1))
+plot(d_iat1$d_prct, d_iat1$d_exp,
+     xlab = "D_prct", ylab = "D_exp",
+     main = "Practice vs Experimental D-scores")
+abline(lm(d_exp ~ d_prct, data = d_iat1), lwd = 2)
+
+cor(d_iat1$d_prct, d_iat1$d_exp, use = "pairwise.complete.obs")
+summary_stats <- function(x) {
+  c(N = sum(!is.na(x)),
+    Mean = mean(x, na.rm=TRUE),
+    SD = sd(x, na.rm=TRUE),
+    Min = min(x, na.rm=TRUE),
+    Max = max(x, na.rm=TRUE))
+}
+
+round(rbind(D_exp = summary_stats(d_iat1$d_exp),
+            D_prct = summary_stats(d_iat1$d_prct),
+            D_final = summary_stats(d_iat1$d_final)), 3)
+```
+
+L' unica differenza con l'algoritmo D4 è l'eliminazione dei TR sotto 200ms (questa può essere giustificata nel paper anche dal fatto che abbiamo somministrato l'esperimento online e senza supervisione dello sperimentatore).
+
+## NLT
+
+Per l'analisi dei dati dello NLT ho applicato la procedura "standard". Ho calcolato il valore medio delle lettere proprie iniziali e l'ho sottratto al valore medio asseganto alle altre lettere. Ecco il summary dello score finale:
+
+```{r,echo=F,results="hide"}
+#script NLT
+
+NLT <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T1/NLT_1.csv")
+length(unique(NLT$participant))
+# excluding both FPMA and fmma
+NLT <- NLT %>%
+  filter(!participant %in% c("FPMA", "fmma"))
+
+length(unique(NLT$participant))
+
+# df name-->NLT
+#deleting raw type_trial
+NLT$type_trial<-NULL
+
+# Converting in lower case and deleting extra spaces
+# take the first letter for those who mistakenly put their entire name/surname
+NLT$nome.text <- substr(gsub(" ", "", toupper(NLT$nome.text)), 1, 1)
+NLT$cognome.text <- substr(gsub(" ", "", toupper(NLT$cognome.text)), 1, 1)
+
+NLT$nome.text[NLT$participant == "ABAN"] <- "A"
+NLT$cognome.text[NLT$participant == "MFCH"] <- "F"
+# check
+aggregate(cbind(nome.text, cognome.text) ~ participant, 
+          data = NLT, 
+          FUN = function(x) unique(na.omit(x)))
+aggregate(cbind(nome.text, cognome.text) ~ participant, 
+          data = NLT, 
+          FUN = unique)
+
+NLT$is_initial <- 0
+id <- unique(NLT$participant)
+
+for (i in 1:length(id)) {
+
+  name_id <- unique(NLT$nome.text[!is.na(NLT$nome.text) & NLT$participant == id[i]])
+  surname_id <- unique(NLT$cognome.text[!is.na(NLT$cognome.text) & NLT$participant == id[i]])
+  
+
+  if (length(name_id) == 1 & length(surname_id) == 1) {
+    NLT$is_initial[NLT$participant == id[i] & 
+                     (NLT$lettere == name_id | NLT$lettere == surname_id)] <- 1
+  }
+}
+
+
+# check
+aggregate(lettere ~ participant, data = NLT[NLT$is_initial == 1, ], FUN = unique)
+
+#for each participant calculating mean score for letters is_initial == 1 and is_initial == 0
+mean_init<-aggregate(likert.response ~ participant, data = NLT[NLT$is_initial == 1, ], FUN=mean)
+
+mean_noninit<-aggregate(likert.response ~ participant, data = NLT[NLT$is_initial == 0, ], FUN=mean)
+names(mean_init)[names(mean_init) == "likert.response"]    <- "mean_initials"
+names(mean_noninit)[names(mean_noninit) == "likert.response"] <- "mean_non_initials"
+
+NLT_final<-merge(mean_init, mean_noninit, by="participant", all=T)
+NLT_final$NLT_score <- 
+NLT_final$mean_initials - NLT_final$mean_non_initials
+
+
+```
+
+```{r}
+summary(NLT_final$NLT_score)
+head(NLT_final)
+
+```
+
+```{r}
+
+#visualization:
+x <- NLT_final$NLT_score
+boxplot(x, horizontal = TRUE,
+        main = "NLT score distribution",
+        xlab = "NLT score",
+        col = "grey90", border = "black")
+stripchart(x, method = "jitter", add = TRUE, pch = 16)
+abline(v = 0, lwd = 2, lty = 2)
+x <- na.omit(NLT_final$NLT_score)
+
+
+```
+
+Controlliamo che ogni partecipante abbia inserito due iniziali:
+
+```{r}
+n_init <- aggregate(is_initial ~ participant, data = NLT, FUN = sum)
+head(n_init[order(n_init$is_initial), ], 10)
+
+```
+
+Risulta che 8 partecipanti hanno inserito una sola lettera, ma questo perchè hanno stessa inziale nome e cognome. Quindi tutto ok.
+
+```{r,echo=F}
+#descriptive:
+out <- c(
+  N = length(x),
+  Mean = mean(x),
+  SD = sd(x),
+  Min = min(x),
+  Max = max(x),
+  N_pos = sum(x > 0),
+  N_neg = sum(x < 0),
+  N_zero = sum(x == 0)
+)
+round(out, 3)
+```
+
+## RSES
+
+Ho semplicemente sommato i punteggi ottenuti da ogni partecipante in ogni item. La RSES va da 0 a 30 punti. I punteggi tra 15 e 25 sono nel range di normalità; punteggi inferiori a 15 indicano una bassa autostima.
+
+```{r, echo=F}
+
+RSES_1 <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T1/RSES_1.csv")
+
+length(unique(RSES_1$participant))
+# excluding both FPMA and fmma
+RSES_1 <- RSES_1 %>%
+  filter(!participant %in% c("FPMA", "fmma"))
+
+length(unique(RSES_1$participant))
+
+
+
+RSES_1<-RSES_1[!(is.na(RSES_1$stimoli) & is.na(RSES_1$slider_RSES.response)),]
+# Items were scored on a 0–3 scale:
+# "Strongly disagree", "Disagree", "Agree", "Strongly agree".
+
+# For negatively worded items, scores must be reverse-coded.
+item_negativi <- c(
+    "Sono portato a pensare di essere un vero fallimento",
+    "Penso di non avere molto di cui essere fiero",
+    "Desidererei aver maggior rispetto di me stesso",
+    "Senza dubbio a volte mi sento inutile",
+    "A volte penso di essere un buono a nulla"
+  )
+
+
+is_neg <- ifelse(!is.na(RSES_1$stimoli), RSES_1$stimoli %in% item_negativi, FALSE)
+
+
+RSES_1$score <- ifelse(is_neg, 3 - RSES_1$slider_RSES.response, RSES_1$slider_RSES.response)
+
+
+scoring_RSES<-aggregate(score~participant,data=RSES_1,FUN=sum)
+  
+```
+
+Vediamo:
+
+```{r, echo=F}
+x <- scoring_RSES$score
+
+desc <- c(
+  N   = sum(!is.na(x)),
+  Mean= mean(x, na.rm=TRUE),
+  SD  = sd(x, na.rm=TRUE),
+  Min = min(x, na.rm=TRUE),
+  Q1  = unname(quantile(x, 0.25, na.rm=TRUE)),
+  Med = median(x, na.rm=TRUE),
+  Q3  = unname(quantile(x, 0.75, na.rm=TRUE)),
+  Max = max(x, na.rm=TRUE)
+)
+
+round(desc, 2)
+x <- scoring_RSES$score
+
+
+hist(x, breaks = 15,
+     main = "RSES total score (0–30)",
+     xlab = "Total score",
+     col = "grey85", border = "grey30")
+abline(v = mean(x, na.rm=TRUE), lwd = 2)
+
+x <- scoring_RSES$score
+
+boxplot(x, horizontal = TRUE,
+        main = "RSES total score distribution",
+        xlab = "Total score (0–30)",
+        col = "grey90", border = "black")
+stripchart(x, method = "jitter", add = TRUE, pch = 16)
+
+```
+
+Controlliamo che ogni soggetto abbia 10 item:
+
+```{r, echo=F}
+
+items_per_subj <- RSES_1 %>%
+  group_by(participant) %>%
+  summarise(n_items = sum(!is.na(score)), .groups="drop")
+
+summary(items_per_subj$n_items)
+table(items_per_subj$n_items)
+```
+
+```{r,echo=F,results="hide"}
+
+# Salvo gli oggetti T1 da riusare nelle altre pagine Quarto
+out_dir <- "C:/Users/39348/Desktop/SPE_SE_OSF_2/derivatives/quarto_objects"
+if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+saveRDS(d_iat1,        file.path(out_dir, "d_iat1_T1.rds"))
+saveRDS(NLT_final,     file.path(out_dir, "NLT_final_T1.rds"))
+saveRDS(scoring_RSES,  file.path(out_dir, "RSES_scoring_T1.rds"))
+
+# salvo anche una tabella “riassunto” pronta per merge/correlazioni
+T1_scores <- dplyr::full_join(
+  dplyr::select(d_iat1, participant, IAT_D = d_final),
+  dplyr::select(NLT_final, participant, NLT_score),
+  by = "participant"
+) |>
+  dplyr::full_join(
+    dplyr::rename(scoring_RSES, RSES_total = score),
+    by = "participant"
+  )
+
+saveRDS(T1_scores, file.path(out_dir, "T1_scores.rds"))
+
+```
+
+##### *\*\* Nel tempo T1 erano disponibili 149 file CSV, ciascuno associato a un codice identificativo del partecipante. Tuttavia, tre partecipanti sono stati esclusi dalle analisi, per le seguenti ragioni.*
+
+##### *In primo luogo, in T1 sono stati rilevati due file distinti con lo stesso codice identificativo “FPMA”, mentre in T2 era presente un solo partecipante con codice “FPMA”. Poiché non era possibile stabilire quale dei due partecipanti di T1 avesse preso parte alla sessione T2, né dissociarne in modo affidabile l’identità, entrambi i partecipanti con codice “FPMA” in T1 sono stati esclusi a priori dalle analisi longitudinali.*
+
+##### *In secondo luogo, in T1 erano presenti due codici apparentemente distinti, “fmma” e “FMMA”, mentre in T2 era presente un solo partecipante con codice “FMMA”. Un’analisi più approfondita basata sulle iniziali del nome e del cognome ha mostrato che il partecipante con codice “fmma” aveva inserito un codice errato: le iniziali del nome e del cognome erano infatti M e F, suggerendo che il codice corretto avrebbe dovuto essere “MFMA”. Al contrario, il partecipante con codice “FMMA” in T1 presentava iniziali coerenti (F per il nome e M per il cognome). In T2, il partecipante con codice “FMMA” mostrava nuovamente iniziali coerenti (F–M), indicando una corrispondenza affidabile con il partecipante “FMMA” di T1. Di conseguenza, il partecipante “fmma” (minuscolo) è stato escluso dalle analisi, mentre il partecipante “FMMA” è stato mantenuto.*
+
+##### *\*\*Anche in T2 sono emersi casi di duplicazione dell’ID partecipante in file distinti. In particolare, gli ID LFVI, GSMA e JRHA compaiono in duplicato. Poiché non è stato possibile stabilire con certezza quale file corrispondesse al soggetto corretto (e quindi ricostruire in modo affidabile i trial), questi partecipanti sono stati esclusi dalle analisi.*
+
+<a href="spe_t2.html" class="btn btn-primary">Pagina successiva →</a>

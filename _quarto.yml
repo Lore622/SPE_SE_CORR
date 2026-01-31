@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Analisi SPE & Self-Esteem"
+  navbar:
+    left:
+      - text: "Self-Esteem T1"
+        href: index.qmd
+      - text: "SPE Self-Esteem T2"
+        href: spe_t2.qmd
+      - text: "SPE T3"
+        href: spe_t3.qmd
+      - text: "Correlazioni"
+        href: correlazioni.qmd
+      - text: "Analisi Esplorative"
+        href: esplorative.qmd
+
+format:
+  html:
+    theme: flatly
+    toc: true
+    number-sections: false
+
+execute:
+  echo: true
+  warning: false
+  message: false

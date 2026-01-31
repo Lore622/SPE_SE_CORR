@@ -1,0 +1,633 @@
+---
+title: "Analisi SPE e Self-Esteem misurate a T2"
+author: "Lorenzo Atzeni"
+editor: visual
+format:
+  html:
+    self-contained: true
+    number-sections: false
+---
+
+## Self Prioritizing Effect (SPE)
+
+I partecipanti (dati grezzi registrati via pavlovia) sono N=119.
+
+```{r, echo=F, results="hide"}
+library(readr)
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(lme4)
+
+df_exp <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T2/matching_task_1.csv")
+
+colnames(df_exp)[colnames(df_exp) == "matching_task.corr"] <- "acc"
+colnames(df_exp)[colnames(df_exp) == "matching_task.rt"]   <- "rt"
+colnames(df_exp)[colnames(df_exp) == "trial_type"]         <- "cond"
+colnames(df_exp)[colnames(df_exp) == "who"]                <- "label_type"
+
+names(df_exp)
+unique(df_exp$type_trial)
+df_exp$type_trial <- NULL
+unique(df_exp$condizione)
+
+```
+
+Controllo bilanciamenti condizioni e numero partecipanti, dopo aver eliminato 6 soggetti (ID **LFVI**, **GSMA** e **JRHA** che compaiono in duplicato):
+
+```{r, echo=F}
+# Let's exclude LFVI, GSMA, and JRHA
+ids_exclude <- c("LFVI", "GSMA", "JRHA")
+
+df_exp <- df_exp %>%
+  filter(!participant %in% ids_exclude)
+length(unique(df_exp$participant))
+
+subj5 <- unique(df_exp$participant)[1:5]
+
+table(df_exp$cond[df_exp$participant %in% subj5],
+      df_exp$participant[df_exp$participant %in% subj5])
+```
+
+Numero di errori:
+
+```{r}
+# Number of errors (raw)
+n_errors_raw <- sum(df_exp$acc == 0, na.rm = TRUE)
+n_errors_raw
+
+```
+
+Filtriamo per i trial matching corretti e vediamo numero di errori nei soli trial matching:
+
+```{r,echo=F}
+#filter innly matching with acc==1
+
+df_match <- df_exp[df_exp$cond %in% c("match_self", "match_other"), ]
+n_errors_match <- sum(df_match$acc == 0, na.rm = TRUE)
+
+df_match <- df_match[df_match$acc == 1, ]
+
+df_match$identity <- factor(
+  df_match$cond,
+  levels = c("match_self", "match_other"),
+  labels = c("YOU", "STRANGER")
+)
+
+```
+
+```{r}
+n_errors_match
+```
+
+```{r,echo=F,results="hide"}
+
+# Data cleaning
+summary_df <- data.frame(
+  id_subj = character(),
+  identity_label = character(),
+  mean_rt = numeric(),
+  sd_rt = numeric(),
+  stringsAsFactors = FALSE
+)
+
+cleaning <- function(df_exp){
+  df_cleaned <- data.frame() 
+  summary_local <- data.frame()
+  subjects <- unique(df_exp$participant)
+  conditions <- unique(df_exp$cond)
+  
+  for (s in subjects) {
+    for (c in conditions) {
+      current_subset <- df_exp[df_exp$participant == s & df_exp$cond == c, ]
+      
+      if (nrow(current_subset) == 0) next
+      
+      mean_rt <- mean(current_subset$rt, na.rm = TRUE)
+      sd_rt <- sd(current_subset$rt, na.rm = TRUE)
+      
+      lower <- mean_rt - 3 * sd_rt
+      upper <- mean_rt + 3 * sd_rt
+      
+      cleaned_subset <- current_subset[current_subset$rt >= lower & current_subset$rt <= upper, ]
+      n_removed <- nrow(current_subset) - nrow(cleaned_subset)
+      
+      if (n_removed > 0) {
+        cat("Removed", n_removed, "outliers for subject", s, "in condition", c, "\n")
+      } else {
+        cat("No outliers for", s, "-", c, "\n")
+      }
+      
+      df_cleaned <- rbind(df_cleaned, cleaned_subset)
+      
+      summary_df <<- rbind(summary_df, data.frame(
+        id_subj = s,
+        identity_label = c,
+        mean_rt = mean_rt,
+        sd_rt = sd_rt,
+        stringsAsFactors = FALSE
+      ))
+    }
+  }
+  
+  return(df_cleaned)
+}
+
+df_clean <- cleaning(df_match)
+```
+
+Eliminiamo osservazioni che sono oltre le 3 sd participant e condition wise. Numero osservazioni eliminate:
+
+```{r}
+n_total_obs_removed <- nrow(df_match) - nrow(df_clean)
+n_total_obs_removed
+```
+
+Ecco i TR a livello di gruppo:
+
+```{r}
+aggregate(rt ~ cond, data = df_clean, FUN = mean)
+
+```
+
+Dopo questi "filtri" vediamo quante osservazioni sono rimaste per ciascun partecipante, tenendo conto che il numero massimo è 100, 50 trial matching tu e 50 trial matching sconsociuto:
+
+```{r}
+tab <- with(df_clean, table(participant, identity))
+head(tab)
+
+
+```
+
+C'è un partecipante a cui sono rimaste solo 7 osservazioni, vediamo quanti sono i partecipanti che hanno meno di 50 trial totali ed escludiamoli dal dataframe:
+
+```{r,echo=F}
+
+tab <- data.frame(tab)
+longtab <- tab %>% pivot_wider(names_from = identity, values_from = Freq)
+longtab$YOU <- as.numeric(longtab$YOU)
+longtab$STRANGER <- as.numeric(longtab$STRANGER)
+longtab$obs <- longtab$YOU + longtab$STRANGER
+summary(longtab$obs)
+
+
+
+```
+
+Numero partecipanti con meno di 50 osservazioni:
+
+```{r,echo=F}
+
+to_drop <- longtab$participant[longtab$obs < 50]
+to_drop
+length(to_drop)
+
+df_clean <- df_clean[!(df_clean$participant %in% to_drop), ]
+
+
+```
+
+N totale dopo eliminazione dei partecipanti con meno di 50 osservazioni:
+
+```{r}
+n_distinct(df_clean$participant)
+
+```
+
+Data visualization:
+
+```{r,echo=F}
+
+# Data visualization
+ggplot(df_clean, aes(x = rt, fill = identity)) +
+  geom_density(alpha = 0.4) +
+  scale_fill_manual(
+    values = c("YOU" = "cyan", "STRANGER" = "salmon"),
+    name   = "Identity"
+  ) +
+  labs(
+    x = "Reaction time (s)",
+    y = "Density",
+    title = "RT distribution — matching trials (YOU vs STRANGER)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "right")
+
+
+```
+
+```{r,echo=F,results="hide"}
+
+
+
+SPE <- aggregate(rt ~ identity + participant, data = df_clean, FUN = mean)
+
+SPE_wide <- SPE %>%
+  tidyr::pivot_wider(
+    names_from  = identity,
+    values_from = rt
+  )
+
+head(SPE_wide)
+
+SPE_wide <- SPE_wide %>%
+  mutate(
+    SPE  = STRANGER - YOU
+  )
+
+
+```
+
+Calcoliamo l'SPE come differenza tra mean TR matching STRANGER-TR matching YOU:
+
+```{r}
+head(SPE_wide[, c("participant","YOU","STRANGER","SPE")], 10)
+
+```
+
+I 5 SPE più grandi e più piccoli:
+
+```{r}
+SPE_wide[order(SPE_wide$SPE, decreasing = TRUE),  c("participant","YOU","STRANGER","SPE")][1:5, ]
+SPE_wide[order(SPE_wide$SPE, decreasing = FALSE), c("participant","YOU","STRANGER","SPE")][1:5, ]
+
+```
+
+Modello GLM--\>rt \~ identity + (1\|participant)
+
+```{r}
+# GLMM Gamma: rt ~ identity + (1|participant)
+m_gamma <- glmer(
+  rt ~ identity + (1|participant),
+  data   = df_clean,
+  family = Gamma(link = "log")
+)
+summary(m_gamma)
+
+```
+
+## IAT T2
+
+Per l'analisi dei dati dello IAT ho applicato lo stesso algoritmo descritto nella pagina 1 per l'analisi dello IAT T1.
+
+```{r,echo=F,results="hide"}
+# new algorithm IAT Greenwald, Nosek e Banaji (2003), df-->IAT_2_exp
+
+#1 Excluding trials >10,000ms
+
+IAT_2_exp <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T2/IAT_2.csv")
+
+
+# Let's exclude LFVI, GSMA, and JRHA
+ids_exclude <- c("LFVI", "GSMA", "JRHA")
+
+IAT_2_exp <- IAT_2_exp %>%
+  filter(!participant %in% ids_exclude)
+
+
+# let's remove all the raw with Na
+IAT_2_exp <- IAT_2_exp[!(is.na(IAT_2_exp$type_trial) & 
+                           is.na(IAT_2_exp$key_resp_blocco_3_exp.corr) &
+                           is.na(IAT_2_exp$key_resp_blocco_3_exp.rt) &
+                           is.na(IAT_2_exp$key_resp_blocco_3.rt) &
+                           is.na(IAT_2_exp$key_resp_blocco_5.rt) &
+                           is.na(IAT_2_exp$key_resp_blocco_3.corr) &
+                           is.na(IAT_2_exp$key_resp_blocco_5.corr) &
+                           is.na(IAT_2_exp$key_resp_blocco_5_exp.corr) &
+                           is.na(IAT_2_exp$key_resp_blocco_5_exp.rt)), ]
+
+length(unique(IAT_2_exp$participant))
+
+# creating column rt ed acc for better data visualization:
+
+
+IAT_2_clean <- IAT_2_exp %>%
+  mutate(
+    rt = case_when(
+      type_trial == "blocco3_exp" ~ key_resp_blocco_3_exp.rt,
+      type_trial == "blocco5_exp" ~ key_resp_blocco_5_exp.rt,
+      type_trial == "blocco3_prct" ~ key_resp_blocco_3.rt,
+      type_trial == "blocco5_prct" ~ key_resp_blocco_5.rt,
+      TRUE ~ NA_real_  # default per altri casi
+    ),
+    acc = case_when(
+      type_trial == "blocco3_exp" ~ key_resp_blocco_3_exp.corr,
+      type_trial == "blocco5_exp" ~ key_resp_blocco_5_exp.corr,
+      type_trial == "blocco3_prct" ~ key_resp_blocco_3.corr,
+      type_trial == "blocco5_prct" ~ key_resp_blocco_5.corr,
+      TRUE ~ NA_real_  # default per altri casi
+    )
+  )
+
+```
+
+```{r}
+summary(IAT_2_clean$rt)
+```
+
+Vediamo se ci sono valori sopra i 10 secondi:
+
+```{r}
+n_over10k <- sum(IAT_2_clean$rt > 10, na.rm = TRUE)
+n_over10k 
+```
+
+Vediamo se ci sono partecipanti che hanno almeno nel 10% trial TR sotto 300ms:
+
+```{r,echo=F}
+crit_blocks <- c("blocco3_exp", "blocco5_exp", "blocco3_prct", "blocco5_prct")
+
+##Subset only critical blocks from the cleaned data
+dat_crit <- IAT_2_clean[IAT_2_clean$type_trial %in% crit_blocks, ]
+
+##  Vectors for participant ID and RT
+id <- dat_crit$participant
+rt <- dat_crit$rt
+
+## Logical vectors for valid and fast RT
+valid_rt <- !is.na(rt)           # valid RT = not NA
+fast_rt  <- valid_rt & (rt < 0.3)  # fast RT = <300 ms among valid
+
+##  Number of fast trials per participant
+n_fast <- tapply(fast_rt, id, sum, na.rm = TRUE)
+
+## Total number of valid trials per participant
+n_total <- tapply(valid_rt, id, sum, na.rm = TRUE)
+
+##  Proportion of fast trials per participant
+prop_fast <- (n_fast / n_total)
+
+## Inspect maximum proportion and who would be excluded
+max(prop_fast, na.rm = TRUE)
+prop_fast[order(prop_fast, decreasing = TRUE)][1:10]
+
+## Participants to exclude according to >10% fast trials
+to_exclude <- names(prop_fast[prop_fast > 0.10])
+to_exclude
+```
+
+"RCJE" ha TR sotto 300ms nel 34% trial, escludiamo tale partecipante:
+
+```{r}
+IAT_2_clean <- IAT_2_clean[IAT_2_clean$participant != "RCJE", ]
+
+summary(IAT_2_clean$rt)
+```
+
+Adesso creo la colonna rt_pen ovvero i TR che hanno la penalità di media blocco + 600ms in caso di errore. Prima calcolo la media TR di ogni blocco e partecipante per i trial corretti con acc=1. Ecco il summary di rt_pen:
+
+```{r,echo=F}
+# creating rt_pen--> error penalty of 600ms to the mean according to the algorithm
+#calculating mean of each block and participant considering valid rt
+
+m_rt2<-aggregate(rt~type_trial+participant, data = IAT_2_clean[IAT_2_clean$acc == 1, ], FUN=mean)
+m_rt2<-data.frame(m_rt2)
+names(m_rt2)[names(m_rt2) == "rt"] <- "mean_corr_block"
+is.data.frame(m_rt2)
+
+# 2) Merge direttamente su IAT_2_clean
+IAT_2_clean <- merge(
+  IAT_2_clean,
+  m_rt2,
+  by = c("participant", "type_trial"),
+  all.x = TRUE,
+  sort = FALSE
+)
+
+IAT_2_clean$rt_pen <- ifelse(
+  IAT_2_clean$acc == 1,
+  IAT_2_clean$rt,                  # se corretto → uso RT originale
+  IAT_2_clean$mean_corr_block + 0.6  # se errore → media blocco + 0.6
+)
+
+summary(IAT_2_clean$rt_pen)
+```
+
+Di nuovo, non ha senso tenere TR sotto i 200ms perchè sicuramente sono più rumore che self-esteem. Quindi:
+
+```{r}
+low_outlier<-(IAT_2_clean[IAT_2_clean$rt_pen<0.200,])
+nrow(low_outlier)
+
+#sono 11 in totale
+
+IAT_2_clean<-(IAT_2_clean[IAT_2_clean$rt_pen>0.200,])
+```
+
+Ecco il summary una volta eliminati:
+
+```{r}
+
+summary(IAT_2_clean$rt_pen)
+```
+
+Di nuovo:
+
+-   si stima la media dei TR per ogni blocco per ogni partecipante e poi la SD pooled ovvero la SD dei due blocchi critici. Importante, in questo algoritmo, i blocchi di pratica vanno integrati nelle analisi. Quindi si calcolano per ogni partecipante: Practice SD Pooled (block3 and 5 practice) and experimental SD Pooled (block3 and 5 exp).
+
+-   Successivamente si stima Delta practice e Delta sperimentale for each participant. Delta pratica fa riferimento alla sottrazione tra la media dei TR nel blocco di pratica incongruente (blocco 5 nel nostro caso; incongruente perchè la categoria era sè+negativo ed altrui+positivo) meno media TR blocco di pratica congruente (blocco 3; sè+positivo; altrui+negativo). Delta sperimentale è lo stesso ma con i blocchi sperimentali. Detto ciò un delta positivo rappresenterà una "alta" autostima mentre un delta negativo una "bassa" autostima.
+
+-   Poi dividendo il Delta per la SD pooled si ottiene il D score dello IAT.
+
+    Infine, calcoliamo il D "finale" che in accordo con Greenwald et al., (2003) è la media tra il D sperimentale e di pratica, valore che useremo per le correlazioni:
+
+```{r,echo=F}
+#estimating mean rt_pen for each participant and block:
+
+m_rt_pen2<-aggregate(data=IAT_2_clean,FUN=mean,rt_pen~type_trial+participant )
+
+
+#SD pooled, estimating sd pooled for each participant based on rt_pen dei Practice SD (block3 and 5 prct) and experimental (block3 and 5 exp)ù
+
+IAT_2_clean$block_sd<-ifelse(IAT_2_clean$type_trial=="blocco3_prct" |IAT_2_clean$type_trial=="blocco5_prct", "blocchi_prct", "blocchi_exp" )
+
+sd_rt_pen2<-aggregate(data=IAT_2_clean,FUN=sd,rt_pen~block_sd+participant )
+
+long_sd_rt_pen2<-sd_rt_pen2%>% pivot_wider(names_from= block_sd, values_from=rt_pen)
+long_sd_rt_pen2<-rename(long_sd_rt_pen2,sd_pooled_exp=blocchi_exp)
+long_sd_rt_pen2<-rename(long_sd_rt_pen2,sd_pooled_prct=blocchi_prct)
+#estimating delta practice and exp for each participant
+#delta_practice=mean(prct_incongr(block=5))-m(prct_congr(block=3))
+#trying to trasform the df long for each participant
+
+#delta_exp=mean(exp_incongr(block=5))-m(exp_congr(block=3))
+
+
+long_m_rt_pen2<-m_rt_pen2 %>% pivot_wider(names_from = type_trial, values_from = rt_pen)
+
+long_m_rt_pen2$delta_prct<-NaN
+long_m_rt_pen2$delta_exp<-NaN
+for( i in 1:nrow(long_m_rt_pen2)){
+  long_m_rt_pen2$delta_prct[i]<-long_m_rt_pen2$blocco5_prct[i]-long_m_rt_pen2$blocco3_prct[i]
+  long_m_rt_pen2$delta_exp[i]<-long_m_rt_pen2$blocco5_exp[i]-long_m_rt_pen2$blocco3_exp[i]
+}
+
+#calculating D score for practice and exp:
+
+d_iat2<-merge(long_m_rt_pen2,long_sd_rt_pen2)
+
+
+# D exp for each partcipant is 
+
+for( i in 1:nrow(d_iat2)){
+  d_iat2$d_prct[i]<-d_iat2$delta_prct[i]/d_iat2$sd_pooled_prct[i]
+  d_iat2$d_exp[i]<-d_iat2$delta_exp[i]/d_iat2$sd_pooled_exp[i]
+}
+d_iat2$d_final <- (d_iat2$d_prct + d_iat2$d_exp) / 2
+
+head(d_iat2[, c("participant", "d_prct", "d_exp","d_final")])
+```
+
+```{r}
+par(mfrow = c(1,2))
+
+hist(d_iat2$d_exp,  main = "IAT D-score (Experimental)", xlab = "D_exp")
+abline(v = mean(d_iat2$d_exp, na.rm=TRUE), lwd = 2)
+
+hist(d_iat2$d_prct, main = "IAT D-score (Practice)",    xlab = "D_prct")
+abline(v = mean(d_iat2$d_prct, na.rm=TRUE), lwd = 2)
+
+par(mfrow = c(1,1))
+plot(d_iat2$d_prct, d_iat2$d_exp,
+     xlab = "D_prct", ylab = "D_exp",
+     main = "Practice vs Experimental D-scores")
+abline(lm(d_exp ~ d_prct, data = d_iat2), lwd = 2)
+
+cor(d_iat2$d_prct, d_iat2$d_exp, use = "pairwise.complete.obs")
+summary_stats <- function(x) {
+  c(N = sum(!is.na(x)),
+    Mean = mean(x, na.rm=TRUE),
+    SD = sd(x, na.rm=TRUE),
+    Min = min(x, na.rm=TRUE),
+    Max = max(x, na.rm=TRUE))
+}
+
+round(rbind(D_exp = summary_stats(d_iat2$d_exp),
+            D_prct = summary_stats(d_iat2$d_prct),
+            D_final = summary_stats(d_iat2$d_final)
+            ), 3)
+
+```
+
+## RSES T2
+
+Come in T1, ho semplicemente sommato i punteggi ottenuti da ogni partecipante in ogni item. La RSES va da 0 a 30 punti. I punteggi tra 15 e 25 sono nel range di normalità; punteggi inferiori a 15 indicano una bassa autostima.
+
+```{r,echo=F}
+
+RSES_2 <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T2/RSES_2.csv")
+
+
+# Let's exclude LFVI, GSMA, and JRHA
+ids_exclude <- c("LFVI", "GSMA", "JRHA")
+
+RSES_2 <- RSES_2 %>%
+  filter(!participant %in% ids_exclude)
+
+length(unique(RSES_2$participant))
+
+RSES_2<-RSES_2[!(is.na(RSES_2$item) & is.na(RSES_2$slider_RSES.response)),]
+# gli item andavano da 0 ad 3 così -> "Fortemente in disaccordo","In disaccordo","D'accordo","Fortemente d'accordo"
+# per gli item negativi però questo deve essere invertito:
+
+item_negativi <- c(
+  "Sono portato a pensare di essere un vero fallimento",
+  "Penso di non avere molto di cui essere fiero",
+  "Desidererei aver maggior rispetto di me stesso",
+  "Senza dubbio a volte mi sento inutile",
+  "A volte penso di essere un buono a nulla"
+)
+
+
+is_neg <- ifelse(!is.na(RSES_2$item), RSES_2$item %in% item_negativi, FALSE)
+# NB: qui assumo scala 0..3 -> inversione (3 - score). Cambia 3 se la scala massima è diversa.
+RSES_2$score <- ifelse(is_neg, 3 - RSES_2$slider_RSES.response, RSES_2$slider_RSES.response)
+
+# inizio script RSES_2 analysis:
+
+scoring_RSES2<-aggregate(score~participant,data=RSES_2,FUN=sum)
+```
+
+Vediamo:
+
+```{r, echo=F}
+x <- scoring_RSES2$score
+
+desc <- c(
+  N   = sum(!is.na(x)),
+  Mean= mean(x, na.rm=TRUE),
+  SD  = sd(x, na.rm=TRUE),
+  Min = min(x, na.rm=TRUE),
+  Q1  = unname(quantile(x, 0.25, na.rm=TRUE)),
+  Med = median(x, na.rm=TRUE),
+  Q3  = unname(quantile(x, 0.75, na.rm=TRUE)),
+  Max = max(x, na.rm=TRUE)
+)
+
+round(desc, 2)
+x <- scoring_RSES2$score
+
+
+hist(x, breaks = 15,
+     main = "RSES total score (0–30)",
+     xlab = "Total score",
+     col = "grey85", border = "grey30")
+abline(v = mean(x, na.rm=TRUE), lwd = 2)
+
+x <- scoring_RSES2$score
+
+boxplot(x, horizontal = TRUE,
+        main = "RSES total score distribution",
+        xlab = "Total score (0–30)",
+        col = "grey90", border = "black")
+stripchart(x, method = "jitter", add = TRUE, pch = 16)
+
+
+```
+
+Controlliamo che ogni partecipante abbia 10 item:
+
+```{r, echo=F}
+
+
+items_per_subj <- RSES_2 %>%
+  group_by(participant) %>%
+  summarise(n_items = sum(!is.na(score)), .groups="drop")
+
+summary(items_per_subj$n_items)
+table(items_per_subj$n_items)
+```
+
+```{r,echo=F, results="hide"}
+# Salvo oggetti T2 (SPE + IAT2 + RSES2) per usarli in correlazioni.qmd
+out_dir <-  "C:/Users/39348/Desktop/SPE_SE_OSF_2/derivatives/quarto_objects"
+if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+# SPE 
+saveRDS(df_clean,   file.path(out_dir, "df_match_T2.rds"))         
+saveRDS(SPE_wide,   file.path(out_dir, "SPE_wide_T2.rds"))        
+
+# IAT T2
+saveRDS(d_iat2,     file.path(out_dir, "d_iat2_T2.rds"))
+
+# RSES T2
+saveRDS(scoring_RSES2, file.path(out_dir, "RSES_scoring_T2.rds"))
+
+# TAB per correlazioni in T2
+T2_scores <- dplyr::full_join(
+  dplyr::select(d_iat2, participant, IAT_D = d_exp),
+  dplyr::rename(scoring_RSES2, participant = participant, RSES_total = score),
+  by = "participant"
+) |>
+  dplyr::full_join(
+    dplyr::select(SPE_wide, participant, SPE),
+    by = "participant"
+  )
+
+saveRDS(T2_scores, file.path(out_dir, "T2_scores.rds"))
+
+```
+
+::: {.d-flex .justify-content-between .mt-4}
+<a href="index.html" class="btn btn-primary">← Torna indietro</a> <a href="spe_t3.html" class="btn btn-primary">Pagina successiva →</a>
+:::

@@ -1,0 +1,318 @@
+---
+title: "Analisi SPE misurato a T3"
+author: "Lorenzo Atzeni"
+editor: visual
+format:
+  html:
+    self-contained: true
+    number-sections: false
+---
+
+## Self Prioritizing Effect (SPE) in T3
+
+```{r,echo=F,results="hide"}
+library(readr)
+library(ggplot2)
+library(dplyr)
+library(lme4)
+library(tidyr)
+
+df_match2 <- read_csv("C:/Users/39348/Desktop/SPE_SE_OSF_2/data/analysis/T3/matching_task_3.csv")
+
+
+colnames(df_match2)[colnames(df_match2) == "matching_task.corr"] <- "acc"
+colnames(df_match2)[colnames(df_match2) == "matching_task.rt"]   <- "rt"
+colnames(df_match2)[colnames(df_match2) == "trial_type"]   <- "cond"
+colnames(df_match2)[colnames(df_match2) == "who"]   <- "label_type"
+
+names(df_match2)
+unique(df_match2$type_trial)
+df_match2$type_trial<-NULL
+```
+
+Controllo numero partecipanti (N dati grezzi= 97):
+
+```{r, echo=F, results="hide"}
+
+sort(table(df_match2$participant))
+
+# 1) Count rows per participant
+rows_per_participant <- table(df_match2$participant)
+
+# 2) Identify participants with MORE than 200 rows
+ids_gt200 <- names(rows_per_participant[rows_per_participant > 200])
+
+# How many participants have >200 rows?
+n_ids_gt200 <- length(ids_gt200)
+n_ids_gt200
+
+# Print their IDs (optional, but useful)
+ids_gt200
+
+# 3) Remove participants with >200 rows
+df_match2 <- df_match2[ !(df_match2$participant %in% ids_gt200), ]
+
+rows_after <- table(df_match2$participant)
+
+# Confirm that no one has >200 rows anymore
+any(rows_after > 200)
+
+nrow(df_match2) 
+
+length(unique(df_match2$participant))
+```
+
+Partecipanti con ID doppio da eliminare:
+
+```{r}
+n_ids_gt200
+```
+
+Dopo averli eliminati la numerosità finale è:
+
+```{r}
+
+length(unique(df_match2$participant))
+```
+
+Controllo bilanciamenti condizioni:
+
+```{r,echo=F}
+
+subj5_2 <- unique(df_match2$participant)[1:5]
+
+table(df_match2$cond[df_match2$participant %in% subj5_2],
+      df_match2$participant[df_match2$participant %in% subj5_2])
+```
+
+Numero di errori:
+
+```{r}
+n_errors_raw2 <- sum(df_match2$acc == 0, na.rm = TRUE) 
+n_errors_raw2
+
+```
+
+Filtriamo per i trial matching corretti con acc=1 e vediamo numero di errori nei trial matching.
+
+```{r, echo=F}
+#filter innly matching with acc==1
+
+
+df_match2 <- df_match2[df_match2$cond %in% c("match_self", "match_other"), ]
+
+df_match2 <- df_match2[df_match2$acc == 1, ]
+
+df_match2$identity <- factor(
+  df_match2$cond,
+  levels = c("match_self", "match_other"),
+  labels = c("YOU", "STRANGER")
+)
+```
+
+```{r,echo=F,results="hide"}
+
+# Data cleaning
+# Data cleaning
+summary_df <- data.frame(
+  id_subj = character(),
+  identity_label = character(),
+  mean_rt = numeric(),
+  sd_rt = numeric(),
+  stringsAsFactors = FALSE
+)
+
+cleaning <- function(df_match2){
+  df_cleaned <- data.frame() 
+  summary_local <- data.frame()
+  subjects <- unique(df_match2$participant)
+  conditions <- unique(df_match2$cond)
+  
+  for (s in subjects) {
+    for (c in conditions) {
+      current_subset <- df_match2[df_match2$participant == s & df_match2$cond == c, ]
+      
+      if (nrow(current_subset) == 0) next
+      
+      mean_rt <- mean(current_subset$rt, na.rm = TRUE)
+      sd_rt <- sd(current_subset$rt, na.rm = TRUE)
+      
+      lower <- mean_rt - 3 * sd_rt
+      upper <- mean_rt + 3 * sd_rt
+      
+      cleaned_subset <- current_subset[current_subset$rt >= lower & current_subset$rt <= upper, ]
+      n_removed <- nrow(current_subset) - nrow(cleaned_subset)
+      
+      if (n_removed > 0) {
+        cat("Removed", n_removed, "outliers for subject", s, "in condition", c, "\n")
+      } else {
+        cat("No outliers for", s, "-", c, "\n")
+      }
+      
+      df_cleaned <- rbind(df_cleaned, cleaned_subset)
+      
+      # preserve original behavior of populating a global summary object
+      summary_df <<- rbind(summary_df, data.frame(
+        id_subj = s,
+        identity_label = c,
+        mean_rt = mean_rt,
+        sd_rt = sd_rt,
+        stringsAsFactors = FALSE
+      ))
+    }
+  }
+  
+  return(df_cleaned)
+}
+
+df_clean2 <- cleaning(df_match2)
+
+
+# Recreate identity (safe, in case something got dropped/changed)
+df_clean2$identity <- factor(
+  df_clean2$cond,
+  levels = c("match_self", "match_other"),
+  labels = c("YOU", "STRANGER")
+)
+
+```
+
+Poi eliminiamo osservazioni che sono oltre le 3 sd participant e condition wise. Numero osservazioni eliminate:
+
+```{r}
+n_total_obs_removed2 <- nrow(df_match2) - nrow(df_clean2)
+n_total_obs_removed2
+```
+
+Dopo questi "filtri" vediamo quante osservazioni sono rimaste per ciascun partecipante, tenendo conto che il numero massimo è 100, 50 trial matching tu e 50 trial matching sconsociuto:
+
+```{r, echo=F}
+tab <- with(df_clean2, table(participant, identity))
+head(tab)
+
+tab_df <- as.data.frame(tab) %>%
+  tidyr::pivot_wider(
+    names_from = identity,
+    values_from = Freq,
+    values_fill = 0
+  )
+
+tab_df$YOU      <- as.numeric(tab_df$YOU)
+tab_df$STRANGER <- as.numeric(tab_df$STRANGER)
+tab_df$obs      <- tab_df$YOU + tab_df$STRANGER
+
+summary(tab_df$obs)
+
+to_drop <- tab_df$participant[tab_df$obs < 50]
+
+
+```
+
+Vediamo quanti sono i partecipanti che hanno meno di 50 trial totali ed escludiamoli dal dataframe:
+
+```{r, echo=F}
+to_drop
+length(to_drop)
+
+df_clean2 <- df_clean2[!(df_clean2$participant %in% to_drop), ]
+
+```
+
+Sono 5 soggetti, vediamo i dettagli e poi eliminiamoli:
+
+```{r,echo=F}
+
+drop_details <- tab_df %>%
+  filter(participant %in% to_drop) %>%
+  arrange(obs)
+
+nrow(drop_details)     # quanti soggetti droppati
+drop_details 
+```
+
+Numerosità finale:
+
+```{r}
+length(unique(df_clean2$participant))
+```
+
+Ecco i TR a livello di gruppo:
+
+```{r}
+aggregate(rt ~cond,data=df_clean2,FUN=mean)
+```
+
+Data visualization:
+
+```{r,echo=F}
+# Data Visualization
+
+ggplot(df_clean2, aes(x = rt, fill = identity)) +
+  geom_density(alpha = 0.4) +
+  scale_fill_manual(
+    values = c("YOU" = "cyan", "STRANGER" = "salmon"),
+    name   = "Identity"
+  ) +
+  labs(
+    x = "Reaction time (s)",
+    y = "Density",
+    title = "RT distribution — matching trials (YOU vs STRANGER)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "right")
+
+```
+
+```{r,echo=F,results="hide"}
+
+
+SPE2<-aggregate(rt~identity+participant,data=df_clean2, FUN=mean)
+
+#computing mean RT difference between the two idenities
+
+SPE_wide2 <- SPE2 %>%
+  tidyr::pivot_wider(
+    names_from  = identity,
+    values_from = rt
+  )
+
+head(SPE_wide2)
+
+# SPE 
+SPE_wide2 <- SPE_wide2 %>%
+  mutate(
+    SPE  = STRANGER - YOU
+
+  )
+```
+
+Calcoliamo l'SPE come differenza tra mean TR matching STRANGER-TR matching YOU:
+
+```{r}
+head(SPE_wide2[, c("participant","YOU","STRANGER","SPE")], 10)
+```
+
+Modello GLM--\>rt \~ identity + (1\|participant)
+
+```{r}
+
+m_gamma2 <- glmer(
+  rt ~ identity + (1|participant),
+  data   = df_clean2,
+  family = Gamma(link = "log")
+)
+summary(m_gamma2)
+```
+
+```{r,echo=F,results="hide"}
+out_dir <- "C:/Users/39348/Desktop/SPE_SE_OSF_2/derivatives/quarto_objects"
+if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
+
+#  SPE (da matching task) T3
+saveRDS(df_clean2,   file.path(out_dir, "df_match_T3.rds"))       
+saveRDS(SPE_wide2,   file.path(out_dir, "SPE_wide_T3.rds"))       
+```
+
+::: {.d-flex .justify-content-between .mt-4}
+<a href="spe_t2.html" class="btn btn-primary">← Torna indietro</a> <a href="correlazioni.html" class="btn btn-primary">Pagina successiva →</a>
+:::
